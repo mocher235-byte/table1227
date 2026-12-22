@@ -11,6 +11,8 @@ main{max-width:760px;margin:auto;padding:14px}
 input{width:100%;font-size:21px;padding:16px;border:3px solid #d4af37;border-radius:14px;outline:none}
 .filters{display:flex;gap:8px;margin-top:10px}.filters button{flex:1;padding:11px;font-size:17px;border-radius:999px;border:1px solid #d4af37;background:transparent;color:#ffd782}
 .filters button.on{background:#d4af37;color:#5c060b;font-weight:700}
+.album{display:block;text-align:center;text-decoration:none;background:linear-gradient(135deg,#d4af37,#ffd782);color:#5c060b;font-weight:900;font-size:21px;border-radius:16px;padding:17px 14px 13px;margin:14px 0 4px;box-shadow:0 4px 16px rgba(0,0,0,.35);border:2px solid #fff3c4}
+.album small{display:block;font-size:15px;font-weight:700;margin-top:5px;color:#7a0d12}
 .hint{text-align:center;opacity:.9;margin:14px 0;line-height:1.6}
 .card{background:#fff8ec;color:#4a0509;border-radius:16px;padding:18px;margin:12px 0;border:2px solid #d4af37}
 .name{font-size:26px;font-weight:800}.unit{font-size:17px;margin-top:3px;color:#7a3b12}
@@ -28,6 +30,7 @@ input{width:100%;font-size:21px;padding:16px;border:3px solid #d4af37;border-rad
 <main>
 <div class="search"><input id="q" type="search" placeholder="🔍 輸入姓名或單位查詢桌號" autocomplete="off">
 <div class="filters"><button data-k="" class="on">全部</button><button data-k="貴賓">貴賓</button><button data-k="會員">會員</button><button data-k="贊助會員">贊助會員</button></div></div>
+<a class="album" href="https://drive.google.com/drive/folders/1gTl-sxdRS0YVtYfAVO6XoISj_gFB3I_F?openExternalBrowser=1" target="_blank" rel="noopener">📸 大會活動相簿・上傳照片影片<small>歡迎上傳當天照片影片，一起共享美好回憶</small></a>
 <div class="hint" id="hint">👉 輸入姓名或單位<br>立刻顯示桌號、簽到位置與平面圖</div>
 <div id="results"></div>
 <div class="mapwrap"><div class="stage">🎤 舞台（前方）</div><div class="map" id="map"></div><div class="back">會場後方・入口</div></div>
