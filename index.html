@@ -96,6 +96,16 @@ var DATA=[{"n": "蔡淑貞", "u": "新竹縣政府教育局", "t": "局長", "b"
 var map=document.getElementById('map');
 TABLES.forEach(function(t){var d=document.createElement('div');d.className='tbl';d.id='tbl'+t.n;d.setAttribute('aria-label',t.label);d.title=t.label;d.style.left=t.x+'%';d.style.top=t.y+'%';map.appendChild(d);});
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function parseSeat(name){
+ var s=String(name||'').trim(),m;
+ m=s.match(/^(.*?)[\s　]*[（(]\s*(?:共)?\s*(\d+)\s*[位人]\s*[）)]\s*$/);
+ if(!m)m=s.match(/^(.*?)[\s　]*[×xX✕*＊]\s*(\d+)\s*(?:位|人)?\s*$/);
+ if(!m)m=s.match(/^(.*?)[\s　]*共\s*(\d+)\s*[位人]\s*$/);
+ if(m&&m[1].trim()){var c=parseInt(m[2],10);if(c>=1&&c<=30)return{name:m[1].trim(),count:c};}
+ return{name:s,count:1};
+}
+function displayName(name){var p=parseSeat(name);return p.count>1?p.name+'（共'+p.count+'位）':p.name;}
+function seatCount(d){return d&&d.n?parseSeat(d.n).count:1;}
 function nums(tb){if(!tb)return[];if(tb.indexOf('主桌')>=0)return[1];var m=tb.match(/\d+/g);return m?m.map(Number):[]}
 function pos(ns){if(!ns.length)return'';var t=null;TABLES.forEach(function(x){if(x.n===ns[0])t=x});if(!t)return'';
  var v=t.n===1?'舞台前方主桌':t.y<55?'前段':t.y<72?'中段':'後段（靠近入口）';
@@ -106,10 +116,11 @@ function render(){
  var q=document.getElementById('q').value.trim(),box=document.getElementById('results'),hint=document.getElementById('hint');
  if(!q){box.innerHTML='';hint.style.display='block';highlight([]);return;}
  hint.style.display='none';
- var hits=DATA.filter(function(d){return (d.n+d.u+d.t).indexOf(q)>=0});
+ var qc=parseSeat(q).name;
+ var hits=DATA.filter(function(d){return (parseSeat(d.n).name+d.u+d.t).indexOf(qc)>=0});
  if(!hits.length){box.innerHTML='<div class="hint">查無資料，請確認姓名或洽報到處 🙏</div>';highlight([]);return;}
  box.innerHTML=hits.slice(0,30).map(function(d){var ns=nums(d.tb),selfIdx=DATA.indexOf(d);
-  return '<div class="card"><div class="name">'+esc(d.n||d.t||d.u)+'</div><div class="unit">'+esc([d.u,d.t].filter(Boolean).join('・'))+'</div>'+
+  return '<div class="card"><div class="name">'+esc(d.n?displayName(d.n):(d.t||d.u))+'</div><div class="unit">'+esc([d.u,d.t].filter(Boolean).join('・'))+'</div>'+
   '<div class="table">'+esc(d.tb||'請洽報到處')+'</div><div class="pos">'+pos(ns)+'</div>'+
   '<div class="meta">✍️ '+esc(d.b)+'・編號 '+esc(d.id)+'</div>'+
    (ns.length?'<button type="button" class="sametable" data-ns="'+ns.join(',')+'" data-self="'+selfIdx+'">👥 看同桌名單</button>':'')+
@@ -143,11 +154,12 @@ function showRoster(ns,selfIdx){
  highlight(ns);
  var rows=rosterRows(ns);
  document.getElementById('rosterTitle').textContent=tableTitle(ns)+' 同桌名單';
- document.getElementById('rosterCount').textContent='共 '+rows.length+' 位';
+ var totalSeats=rows.reduce(function(sum,x){return sum+seatCount(x.d)},0);
+ document.getElementById('rosterCount').textContent='共 '+totalSeats+' 位';
  var note=ns.length>1?'<div class="rnote">這是桌'+ns.join('、')+'合併名單，方便查看一起入座的來賓</div>':'';
  var body=rows.length?rows.map(function(x,idx){
   var d=x.d,me=x.i===selfIdx;
-  var name=d.n||d.t||d.u||'貴賓';
+  var name=d.n?displayName(d.n):(d.t||d.u||'貴賓');
   var sub=[d.u,d.n?d.t:''].filter(Boolean).join('・');
   var dn=nums(d.tb);
   var extra=dn.length>1?'・'+d.tb:'';
