@@ -20,6 +20,7 @@ input{width:100%;font-size:21px;padding:16px;border:3px solid #d4af37;border-rad
 .card{background:#fff8ec;color:#4a0509;border-radius:16px;padding:18px;margin:12px 0;border:2px solid #d4af37}
 .name{font-size:26px;font-weight:800}.unit{font-size:17px;margin-top:3px;color:#7a3b12}
 .table{font-size:54px;font-weight:900;color:#b3121f;text-align:center;margin:8px 0;line-height:1.1}
+.table.blank{font-size:26px;line-height:1.4;padding:6px 4px}
 .meta{text-align:center;font-size:17px;line-height:1.7}.pos{text-align:center;color:#7a0d12;font-weight:700}
 .mapwrap{background:#2b0205;border:2px solid #d4af37;border-radius:16px;padding:12px;margin:16px 0}
 .stage{text-align:center;background:#d4af37;color:#5c060b;font-weight:900;border-radius:8px;padding:9px;font-size:19px}
@@ -121,7 +122,7 @@ function render(){
  if(!hits.length){box.innerHTML='<div class="hint">查無資料，請確認姓名或洽報到處 🙏</div>';highlight([]);return;}
  box.innerHTML=hits.slice(0,30).map(function(d){var ns=nums(d.tb),selfIdx=DATA.indexOf(d);
   return '<div class="card"><div class="name">'+esc(d.n?displayName(d.n,d.c):(d.t||d.u))+'</div><div class="unit">'+esc([d.u,d.t].filter(Boolean).join('・'))+'</div>'+
-  '<div class="table">'+esc(d.tb||'請洽報到處')+'</div><div class="pos">'+pos(ns)+'</div>'+
+  '<div class="table'+(d.tb?'':' blank')+'">'+esc(d.tb||'尚未登記桌次，如需參加請洽報到處')+'</div><div class="pos">'+pos(ns)+'</div>'+
   '<div class="meta">✍️ '+esc(d.b)+'・編號 '+esc(d.id)+'</div>'+
    (ns.length?'<button type="button" class="sametable" data-ns="'+ns.join(',')+'" data-self="'+selfIdx+'">👥 看同桌名單</button>':'')+
    '</div>'}).join('')+
